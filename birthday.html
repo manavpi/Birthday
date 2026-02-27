@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy Birthday 🎉</title>
+
+<style>
+body {
+  margin: 0;
+  font-family: 'Segoe UI', sans-serif;
+  background: linear-gradient(135deg, #ff9a9e, #fad0c4);
+  height: 100vh;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+#startScreen, #birthdayScreen {
+  text-align: center;
+  color: #fff;
+}
+
+#birthdayScreen {
+  display: none;
+}
+
+button {
+  padding: 15px 30px;
+  font-size: 20px;
+  border: none;
+  border-radius: 30px;
+  background: #ff4d6d;
+  color: #fff;
+  cursor: pointer;
+  box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+}
+
+button:hover {
+  transform: scale(1.05);
+}
+
+/* Balloons */
+.balloon {
+  position: absolute;
+  bottom: -150px;
+  width: 60px;
+  height: 80px;
+  background: red;
+  border-radius: 50%;
+  animation: float 8s infinite ease-in;
+}
+
+.balloon::after {
+  content: '';
+  position: absolute;
+  width: 2px;
+  height: 60px;
+  background: #fff;
+  left: 50%;
+  top: 80px;
+}
+
+@keyframes float {
+  0% { transform: translateY(0); }
+  100% { transform: translateY(-120vh); }
+}
+
+/* Cake */
+.cake {
+  font-size: 80px;
+  margin-top: 20px;
+}
+</style>
+</head>
+
+<body>
+
+<div id="startScreen">
+  <h1>🎁 Click for a Birthday Surprise</h1>
+  <button onclick="showBirthday()">Click Me 🎉</button>
+</div>
+
+<div id="birthdayScreen">
+  <h1>🎂 Happy Birthday! 🎉</h1>
+  <p>Wishing you lots of happiness, love & success 💖</p>
+  <div class="cake">🎂</div>
+</div>
+
+<script>
+function showBirthday() {
+  document.getElementById("startScreen").style.display = "none";
+  document.getElementById("birthdayScreen").style.display = "block";
+  createBalloons();
+}
+
+function createBalloons() {
+  for (let i = 0; i < 15; i++) {
+    let balloon = document.createElement("div");
+    balloon.className = "balloon";
+    balloon.style.left = Math.random() * 100 + "vw";
+    balloon.style.background = randomColor();
+    balloon.style.animationDuration = (5 + Math.random() * 5) + "s";
+    document.body.appendChild(balloon);
+  }
+}
+
+function randomColor() {
+  const colors = ["#ff4d6d", "#ffd166", "#4cc9f0", "#9b5de5", "#06d6a0"];
+  return colors[Math.floor(Math.random() * colors.length)];
+}
+</script>
+
+</body>
+</html>
